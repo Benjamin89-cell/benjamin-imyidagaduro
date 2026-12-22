@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="rw">
 <head>
+    <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#FACC15">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Benjamin Music</title>
@@ -89,6 +91,21 @@
     <a href="index.html" class="back">⬅️ Ahabanza</a>
 
 </div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => {
+        console.log("RWANDA VIBE App is ready!");
+      })
+      .catch(error => {
+        console.error("App registration failed:", error);
+      });
+  });
+}
+</script>
+
 
 </body>
 </html>
